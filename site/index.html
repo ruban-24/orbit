@@ -9,14 +9,15 @@
   <meta property="og:title" content="Orbit · An interactive black hole">
   <meta property="og:description" content="Watch a 12-second loop, then drag to see the same disk from above and below. Made on a Mac with Blender and Astra.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="media/poster.jpg">
+  <meta property="og:url" content="https://orbit-astra.vercel.app/">
+  <meta property="og:image" content="https://orbit-astra.vercel.app/media/poster.jpg">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
   <meta property="og:image:alt" content="Light from a thin disk of hot gas bends into two golden arcs around a black hole.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Orbit · An interactive black hole">
   <meta name="twitter:description" content="Watch the film. Drag to cross the disk. Made on a Mac with Blender and Astra.">
-  <meta name="twitter:image" content="media/poster.jpg">
+  <meta name="twitter:image" content="https://orbit-astra.vercel.app/media/poster.jpg">
   <meta name="twitter:image:alt" content="Light from a thin disk of hot gas bends into two golden arcs around a black hole.">
   <link rel="icon" type="image/svg+xml" href="orbit.svg">
   <link rel="preload" as="image" href="media/poster.jpg">
@@ -29,6 +30,7 @@
     <div id="lens">
       <video id="film" loop muted playsinline preload="auto" disablepictureinpicture
              poster="media/poster.jpg" src="media/film.mp4" aria-hidden="true"></video>
+      <video id="uhd" hidden loop muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
       <video id="views" muted playsinline preload="none" disablepictureinpicture
              src="media/views.mp4" aria-hidden="true"></video>
     </div>
@@ -49,6 +51,7 @@
       <span class="credit">Blender <span>+</span> Astra</span>
     </div>
     <nav aria-label="Film controls">
+      <button id="quality" aria-label="4K film" aria-pressed="false" title="Switch to 4K"><span>4K</span></button>
       <button id="sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
         <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <span class="sound-label">Sound off</span>

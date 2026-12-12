@@ -59,6 +59,10 @@ h1 { margin: 0; line-height: 0; }
 .credit { margin-left: 22px; padding-left: 21px; border-left: 1px solid #fff4; color: #d6d4d1; letter-spacing: .07em; font-size: 12px; }
 .credit span { padding: 0 .16em; color: var(--accent); }
 nav { gap: clamp(20px, 2.2vw, 42px); }
+#quality { min-width: 38px; }
+#quality span { border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+#quality[aria-pressed=true] span { color: #100f10; background: var(--accent); border-color: var(--accent); }
+#quality[aria-busy=true] { color: var(--accent); opacity: .7; }
 #screen, #close { min-width: 44px; margin-right: -11px; }
 .wave { height: 19px; display: flex; gap: 3px; align-items: center; }
 .wave i { background: currentColor; width: 1.5px; height: 6px; border-radius: 2px; }
@@ -140,6 +144,7 @@ noscript p { position: fixed; top: 20%; width: 100%; text-align: center; }
   time, output { font-size: 11px; }
   #screen { margin-left: -6px; }
 }
+@media (max-width: 450px) { nav { gap: 11px; } }
 @media (max-width: 369px) { .sound-label { display: none; } h2 { font-size: 23px; } }
 @media (max-width: 369px) {
   :root { --edge: 4vw; font-size: 12px; }

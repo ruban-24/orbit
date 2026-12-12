@@ -1,7 +1,9 @@
 'use strict';
 
 const el = id => document.getElementById(id);
-const stage = el('stage'), film = el('film'), views = el('views'), score = el('score');
+const stage = el('stage'), hd = el('film'), views = el('views'), score = el('score');
+const uhd = el('uhd'), quality = el('quality');
+let film = hd, pendingFilm = null, resumeAfterSwitch = false;
 const timeline = el('timeline'), angle = el('angle'), notes = el('notes');
 const sound = el('sound'), fullscreen = el('screen'), play = el('play');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -67,17 +69,79 @@ function showPlayback() {
   wake();
   syncSound();
 }
-play.onclick = () => film.paused ? start() : film.pause();
-film.onplay = film.onpause = showPlayback;
-if (film.requestVideoFrameCallback) {
-  film.requestVideoFrameCallback(function tick() {
-    position();
-    film.requestVideoFrameCallback(tick);
-  });
+for (const video of [hd, uhd]) {
+  video.onplay = video.onpause = () => { if (video === film) showPlayback(); };
+  if (video.requestVideoFrameCallback) {
+    video.requestVideoFrameCallback(function tick() {
+      if (video === film) position();
+      video.requestVideoFrameCallback(tick);
+    });
+  }
+  video.ontimeupdate = () => {
+    if (video !== film) return;
+    if (!video.requestVideoFrameCallback) position();
+    syncSound();
+  };
 }
-film.ontimeupdate = () => { if (!film.requestVideoFrameCallback) position(); syncSound(); };
-film.onerror = () => tell('The film could not load. Reload the page to try again.', 0);
+// Never attach a 4K source until the viewer asks for it.
+function endSwitch() {
+  pendingFilm.onseeked = pendingFilm.onloadedmetadata = null;
+  pendingFilm = null;
+  quality.removeAttribute('aria-busy');
+  quality.setAttribute('aria-pressed', String(film === uhd));
+  quality.title = film === uhd ? 'Switch to 1080p' : 'Switch to 4K';
+  if (film === hd) {
+    uhd.removeAttribute('src');
+    uhd.load();
+  }
+  tell('');
+}
+function switchFilm(next) {
+  pendingFilm = next;
+  resumeAfterSwitch = !film.paused;
+  film.pause();
+  quality.setAttribute('aria-busy', 'true');
+  quality.title = 'Cancel switch';
+  tell(next === uhd ? 'Loading 4K…' : 'Loading 1080p…', 0);
+  function seek() {
+    next.onseeked = () => {
+      film.hidden = true;
+      film = next;
+      film.hidden = false;
+      endSwitch();
+      position();
+      if (resumeAfterSwitch) start();
+      else showPlayback();
+      tell(film === uhd ? '4K' : '1080p', 1200);
+    };
+    next.currentTime = film.currentTime;
+  }
+  if (next.readyState) seek();
+  else {
+    next.onloadedmetadata = seek;
+    next.preload = 'auto';
+    if (next === uhd) uhd.src = 'media/film-4k.mp4';
+    next.load();
+  }
+}
+quality.onclick = () => {
+  if (!pendingFilm) return switchFilm(film === hd ? uhd : hd);
+  endSwitch();
+  if (resumeAfterSwitch) start();
+};
+uhd.onerror = () => {
+  if (film === uhd && !pendingFilm) return switchFilm(hd);
+  if (pendingFilm !== uhd) return;
+  quality.click();
+  tell('4K is unavailable. The film is still in 1080p.');
+};
+hd.onerror = () => tell('The film could not load. Reload the page to try again.', 0);
+play.onclick = () => {
+  if (pendingFilm) endSwitch();
+  film.paused ? start() : film.pause();
+};
 timeline.oninput = () => {
+  if (pendingFilm) quality.click();
   film.currentTime = (Number(timeline.value) + .1) / 30;
   position();
 };
@@ -88,10 +152,9 @@ sound.onclick = () => setSound(!audible);
 let requested = -1;
 function seekView() {
   if (!exploring || !views.readyState || views.seeking) return;
-  const step = 220 / (Math.round(views.duration * 30) - 1);
-  const frame = Math.round(pose.view / step);
-  if (frame * step === requested) return;
-  requested = frame * step;
+  const frame = Math.round(pose.view);
+  if (frame === requested) return;
+  requested = frame;
   views.currentTime = (frame + .4) / 30;
 }
 views.onloadedmetadata = seekView;
@@ -143,10 +206,11 @@ function update(now) {
 }
 function enter(follow = false) {
   if (exploring) return;
+  if (pendingFilm) endSwitch();
   exploring = true;
   following = follow;
   film.pause();
-  el('playback').hidden = el('explore').hidden = true;
+  quality.hidden = el('playback').hidden = el('explore').hidden = true;
   el('camera').hidden = el('back').hidden = false;
   requested = -1;
   move(home);
@@ -159,7 +223,7 @@ function enter(follow = false) {
 function leave() {
   exploring = following = false;
   stage.classList.remove('ready');
-  el('playback').hidden = el('explore').hidden = false;
+  quality.hidden = el('playback').hidden = el('explore').hidden = false;
   el('camera').hidden = el('back').hidden = true;
   move(home);
   tell('');
