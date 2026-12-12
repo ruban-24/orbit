@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050609">
+  <title>Orbit · A black hole in Blender + Astra</title>
+  <meta name="description" content="Watch light bend around a spinning black hole. Drag to cross the disk and see it from below. A short film made on a Mac with Blender and Astra.">
+  <meta property="og:title" content="Orbit · An interactive black hole">
+  <meta property="og:description" content="Watch a 12-second loop, then drag to see the same disk from above and below. Made on a Mac with Blender and Astra.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="media/poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Light from a thin disk of hot gas bends into two golden arcs around a black hole.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Orbit · An interactive black hole">
+  <meta name="twitter:description" content="Watch the film. Drag to cross the disk. Made on a Mac with Blender and Astra.">
+  <meta name="twitter:image" content="media/poster.jpg">
+  <meta name="twitter:image:alt" content="Light from a thin disk of hot gas bends into two golden arcs around a black hole.">
+  <link rel="icon" type="image/svg+xml" href="orbit.svg">
+  <link rel="preload" as="image" href="media/poster.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="orbit.js" defer></script>
+</head>
+<body>
+  <main id="stage" aria-label="Orbit, an interactive black hole" aria-describedby="description">
+    <div id="sky"></div>
+    <div id="lens">
+      <video id="film" loop muted playsinline preload="auto" disablepictureinpicture
+             poster="media/poster.jpg" src="media/film.mp4" aria-hidden="true"></video>
+      <video id="views" muted playsinline preload="none" disablepictureinpicture
+             src="media/views.mp4" aria-hidden="true"></video>
+    </div>
+    <p id="description" class="reader">A bright disk of hot gas passes in front of a black hole. Its far side appears as arcs above and below a circular shadow. Drag up or down to change the view. Drag sideways to roll the camera. You can also use the arrow keys.</p>
+  </main>
+  <audio id="score" src="media/score.m4a" loop preload="none"></audio>
+
+  <header>
+    <div class="identity">
+      <h1>
+        <span class="reader">Orbit</span>
+        <svg aria-hidden="true" viewBox="0 0 158 32" class="wordmark">
+          <circle cx="20" cy="16" r="12"/>
+          <path d="M29.6 8.7c5.2-1 8.4-.8 8.8.3.8 2.2-6.6 7.1-16.7 10.9S2.4 25 1.6 23c-.4-1.1 1.8-3.1 6-5.4" stroke-width="1.15"/>
+          <path d="M51 28V4h10.5a7.2 7.2 0 0 1 0 14.4H51m10 0 8.4 9.6M86 16h10.8a6 6 0 0 0 0-12H86v24h12a6 6 0 0 0 0-12h-1M121 4v24M137 4h20m-10 0v24"/>
+        </svg>
+      </h1>
+      <span class="credit">Blender <span>+</span> Astra</span>
+    </div>
+    <nav aria-label="Film controls">
+      <button id="sound" aria-label="Sound" aria-pressed="false" title="Sound (M)">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">Sound off</span>
+      </button>
+      <button id="about" aria-haspopup="dialog">About</button>
+      <button id="screen" aria-label="Enter fullscreen" title="Fullscreen (F)" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <footer>
+    <div id="playback" class="cluster">
+      <button id="play" class="round" aria-label="Play" title="Play or pause (Space)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="triangle" d="m8 5 11 7-11 7z"/>
+          <path class="bars" d="M9 6v12m6-12v12"/>
+        </svg>
+      </button>
+      <time id="clock">00:00</time>
+      <input id="timeline" type="range" min="0" max="359" value="0" aria-label="Film position">
+      <time class="end">00:12</time>
+    </div>
+    <div id="camera" class="cluster" hidden>
+      <button id="reset" class="round" aria-label="Reset view" title="Reset view (R)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v5h5m-5 0a8 8 0 1 1 2 6"/></svg>
+      </button>
+      <label for="angle">Elevation</label>
+      <input id="angle" type="range" min="0" max="220" value="100" aria-label="Camera elevation">
+      <output id="degrees" for="angle">+3.2°</output>
+    </div>
+    <button id="explore" aria-label="Explore the black hole" title="Explore (E)">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="m12.5 5 3.5-3.5L19.5 5M5 12.5 1.5 16 5 19.5m7.5 7.5 3.5 3.5 3.5-3.5M27 12.5l3.5 3.5-3.5 3.5"/>
+        <circle cx="16" cy="16" r="6.5"/>
+        <ellipse cx="16" cy="16" rx="11" ry="2.3" transform="rotate(-23 16 16)"/>
+      </svg>
+      Drag to explore
+    </button>
+    <button id="back" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="triangle" d="m7 4 13 8-13 8z"/></svg>
+      Play film
+    </button>
+  </footer>
+  <p id="message" role="status"></p>
+  <dialog id="notes" aria-labelledby="title">
+    <button id="close" aria-label="Close" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+    </button>
+    <h2 id="title">One disk, two arcs</h2>
+    <p>Gravity bends light from the far side of the disk. You see that same gas above and below the dark center.</p>
+    <button id="compare" role="switch" aria-checked="false" aria-describedby="explanation">
+      <span class="still"><img src="media/doppler.jpg" loading="lazy" alt="" width="1920" height="1080"></span>
+      Full Doppler effect
+      <span class="switch" aria-hidden="true"></span>
+    </button>
+    <p id="explanation">Gas on the left moves toward you. The motion makes that side look brighter. I softened the effect in the film. Use the switch to compare the same frame.</p>
+    <p>I made <em>Orbit</em> on a Mac with Blender and Astra. The renderer traces light around a spinning black hole. Drag to see the same instant from above and below.</p>
+    <dl>
+      <dt>Camera</dt><dd>Arrow keys</dd>
+      <dt>Play or pause</dt><dd>Space</dd>
+      <dt>Sound</dt><dd>M</dd>
+    </dl>
+  </dialog>
+  <noscript><p><a href="media/film.mp4">Play the silent film</a></p></noscript>
+</body>
+</html>
