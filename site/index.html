@@ -11,15 +11,15 @@
   <meta property="og:description" content="See how 42.7 billion light paths became 12 seconds of film. Made with Blender and Astra.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://orbit.ruban.sh/">
-  <meta property="og:image" content="https://orbit.ruban.sh/media/poster.jpg">
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="1080">
-  <meta property="og:image:alt" content="Light from a thin disk of hot gas bends into two golden arcs around a black hole.">
+  <meta property="og:image" content="https://orbit.ruban.sh/media/og.jpg">
+  <meta property="og:image:width" content="3840">
+  <meta property="og:image:height" content="2016">
+  <meta property="og:image:alt" content="The word Orbit behind a black hole. Bright gas bends in front of the letters.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Orbit · Light around a black hole">
   <meta name="twitter:description" content="See how 42.7 billion light paths became 12 seconds of film. Made with Blender and Astra.">
-  <meta name="twitter:image" content="https://orbit.ruban.sh/media/poster.jpg">
-  <meta name="twitter:image:alt" content="Light from a thin disk of hot gas bends into two golden arcs around a black hole.">
+  <meta name="twitter:image" content="https://orbit.ruban.sh/media/og.jpg">
+  <meta name="twitter:image:alt" content="The word Orbit behind a black hole. Bright gas bends in front of the letters.">
   <link rel="icon" type="image/svg+xml" href="orbit.svg">
   <link rel="preload" as="image" href="media/poster.jpg">
   <link rel="stylesheet" href="style.css">
@@ -85,7 +85,7 @@
     </div>
     <div class="prose">
       <p>I love the moment in <i>Interstellar</i> when light wraps around Gargantua. I wanted to see how close I could get with new AI models and the Mac on my desk.</p>
-      <p>I worked with Astra, an AI coding assistant. We wrote a renderer for Blender.</p>
+      <p>I worked with Astra, a frontier model from OpenAI. It wrote a new renderer for Blender.</p>
     </div>
   </div>
 
@@ -95,12 +95,11 @@
       <div><dt>Light paths traced</dt><dd>42.7 <span>billion</span></dd></div>
       <div><dt>Frames in 4K</dt><dd>360</dd></div>
     </dl>
-    <p>Each 4K frame has 8.3 million pixels and needs about 119 million light paths. One frame took 2 minutes and 26 seconds on average. You see 30 frames every second.</p>
+    <p>Each 4K frame has 8.3 million pixels and needs about 119 million light paths. One frame took 2 minutes and 26 seconds on average.</p>
   </section>
 
   <section class="chapter pixel" aria-labelledby="paths">
     <div class="heading">
-      <p class="eyebrow">Inside the render</p>
       <h2 id="paths">What is a <em>light path?</em></h2>
     </div>
     <figure>
@@ -120,12 +119,10 @@
   <section class="bend" aria-labelledby="arcs">
     <div class="intro">
       <div class="heading">
-        <p class="eyebrow">Gravitational lensing</p>
         <h2 id="arcs">One disk, <em>two arcs.</em></h2>
       </div>
       <div class="prose">
         <p>The gas around the black hole is one flat disk. So why does the film show an arc above the black hole and an arc below it?</p>
-        <p>Scroll to take the picture apart.</p>
       </div>
     </div>
     <div id="scene">
@@ -144,7 +141,7 @@
           <ol>
             <li><h3>What the camera sees</h3><p>One arc above, one arc below, and one bright band across the middle.</p></li>
             <li><h3>The real shape</h3><p>Now the light goes straight. The two arcs fold down, and the gas is one flat disk.</p></li>
-            <li><h3>Over the top</h3><p>This light starts on the far side of the disk. Gravity bends it over the black hole, to the camera.</p></li>
+            <li><h3>Over the top</h3><p>This light starts on the far side of the disk. Gravity bends it over the black hole, to the camera. This is gravitational lensing.</p></li>
             <li><h3>And underneath</h3><p>The same far side also sends light under the black hole. So you see it a second time.</p></li>
             <li><h3>The near side</h3><p>This light has a clear route to the camera. It makes the bright band across the middle.</p></li>
             <li><h3>Once around</h3><p>Some light goes around the black hole before it escapes. It makes the thin ring.</p></li>
@@ -157,11 +154,9 @@
   <section class="try" aria-labelledby="follow">
     <div class="intro">
       <div class="heading">
-        <p class="eyebrow">Try it yourself</p>
         <h2 id="follow">Follow <em>the light.</em></h2>
       </div>
       <div class="prose">
-        <p>Now it is your turn. Drag the light across the picture, and watch its path bend around the black hole.</p>
         <p>Your browser calculates each path with the same equations as the film.</p>
       </div>
     </div>
@@ -179,34 +174,34 @@
       <span class="label" data-at="-16 14 0" aria-hidden="true">Far side</span>
       <span class="label" data-at="19 -9 0" aria-hidden="true">Near side</span>
     </div>
-    <div class="enter">
-      <p>There is more to try. Send light around the black hole, switch off gravity, slow down time, or fall in.</p>
-      <a href="lab/">Enter the lab <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-    </div>
+    <a class="enter" href="lab/">Enter <em>the lab</em> <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M1 12h45M36 2l10 10-10 10"/></svg></a>
   </section>
 
   <section class="comparison" aria-labelledby="brightness">
     <div class="intro">
       <div class="heading">
-        <p class="eyebrow">A choice in <i>Interstellar</i></p>
-        <h2 id="brightness">Should one side be <em>brighter?</em></h2>
+        <h2 id="brightness">Where I changed <em>the physics.</em></h2>
       </div>
       <div class="prose">
-        <p>Yes. The gas on the left moves toward you. This makes its light brighter and more blue. The gas on the right moves away, so its light is dimmer. This is the Doppler effect.</p>
-        <p>The <i>Interstellar</i> team left this effect out of Gargantua. I kept a small part of it, so that you can see both arcs clearly. The two pictures show the same frame.</p>
+        <p>A siren sounds higher when it comes toward you, and lower when it moves away. This is the Doppler effect. It also happens to light.</p>
+        <p>Close to the hole, the gas moves at about half the speed of light. On the left it comes toward you, so its light gets brighter and more blue. On the right it moves away, so its light gets dimmer and more red.</p>
+        <p>A real disk would look uneven, like the first picture. The <i>Interstellar</i> team calculated this version too. They left the effect out of the film, because the black hole was hard to see. I kept about 5% of it, so that you can see both sides clearly.</p>
       </div>
     </div>
     <div class="pair">
       <figure>
-        <img src="media/beaming.webp" width="1280" height="720" loading="lazy" alt="The gas on the left is much brighter than the gas on the right.">
-        <figcaption><span>Full Doppler effect</span>The left side is much brighter than the right side.</figcaption>
+        <div class="sides">
+          <img src="media/beaming.webp" width="1280" height="720" loading="lazy" alt="The gas on the left is much brighter than the gas on the right.">
+          <span>Toward you</span><span>Away from you</span>
+        </div>
+        <figcaption><span>With the full Doppler effect</span></figcaption>
       </figure>
       <figure>
         <img src="media/film.webp" width="1280" height="720" loading="lazy" alt="The two sides have almost the same brightness. The detail on the right is easier to see.">
-        <figcaption><span>In Orbit</span>The two sides have almost the same brightness.</figcaption>
+        <figcaption><span>In my film</span></figcaption>
       </figure>
     </div>
-    <p class="source">Both pictures come from my renderer. The film team shows its own versions in <a href="https://arxiv.org/pdf/1502.03808#page=27">figures 15 and 16 of its paper</a>. NASA also <a href="https://svs.gsfc.nasa.gov/14619/">explains the effect</a>.</p>
+    <p class="source">Both pictures show the same frame from my renderer. The film team shows its own versions in <a href="https://arxiv.org/pdf/1502.03808#page=27">figures 15 and 16 of its paper</a>. NASA also <a href="https://svs.gsfc.nasa.gov/14619/">explains the effect</a>.</p>
   </section>
 
   <section class="math" aria-labelledby="equations">

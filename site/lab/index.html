@@ -11,10 +11,10 @@
   <meta property="og:description" content="Send light around a black hole, switch off gravity, slow down time, or fall in.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://orbit.ruban.sh/lab/">
-  <meta property="og:image" content="https://orbit.ruban.sh/media/poster.jpg">
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="1080">
-  <meta property="og:image:alt" content="Light from a thin disk of hot gas bends into two golden arcs around a black hole.">
+  <meta property="og:image" content="https://orbit.ruban.sh/media/og.jpg">
+  <meta property="og:image:width" content="3840">
+  <meta property="og:image:height" content="2016">
+  <meta property="og:image:alt" content="The word Orbit behind a black hole. Bright gas bends in front of the letters.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../orbit.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="../media/gas.webp">
@@ -51,7 +51,6 @@
   <div id="words">
     <section role="tabpanel" id="light" aria-labelledby="tab-light">
       <h2>Can light go <em>around</em> a black hole?</h2>
-      <p class="do">Drag the light up or down.</p>
       <input class="reader" id="aim" type="range" min="-6" max="6" step="any" value="4.6" aria-label="Height of the light">
       <div class="found" aria-live="polite"><p class="answer"></p><p class="why"></p></div>
       <p class="sum"><i>b</i> = <span class="over"><span>3√3</span><span>2</span></span> <i>r<sub>s</sub></i> ≈ 2.6 <i>r<sub>s</sub></i></p>
@@ -60,7 +59,6 @@
 
     <section role="tabpanel" id="gravity" aria-labelledby="tab-gravity" hidden>
       <h2>What if you switch <em>off</em> gravity?</h2>
-      <p class="do">Move the slider, and watch the two arcs.</p>
       <div class="slide"><input id="mass" type="range" min="0" max="1" step="any" value="1" aria-label="Gravity"><span aria-hidden="true">No gravity</span><span aria-hidden="true">Full gravity</span></div>
       <div class="found" aria-live="polite"><p class="answer"></p><p class="why"></p></div>
       <p class="sum"><i>r<sub>s</sub></i> = <span class="over"><span>2<i>GM</i></span><span><i>c</i>²</span></span></p>
@@ -69,7 +67,6 @@
 
     <section role="tabpanel" id="time" aria-labelledby="tab-time" hidden>
       <h2>Can gravity slow down <em>time?</em></h2>
-      <p class="do">Drag the lower clock down.</p>
       <input class="reader" id="depth" type="range" min="0" max="1" step="any" value=".93" aria-label="Distance of the clock">
       <div class="found" aria-live="polite"><p class="answer"></p><p class="why"></p></div>
       <p class="sum"><span>speed of time</span> = <span class="root"><svg viewBox="0 0 12 40" preserveAspectRatio="none"><path d="M0 25l3-2 4 16L12 .6"/></svg><span>1 − <span class="over"><span><i>r<sub>s</sub></i></span><span><i>r</i></span></span></span></span></p>
@@ -78,7 +75,6 @@
 
     <section role="tabpanel" id="fall" aria-labelledby="tab-fall" hidden>
       <h2>What if you <em>fall in?</em></h2>
-      <p class="do">Let go to fall. Then hold the button to fire your engines and stop.</p>
       <div class="found" aria-live="polite"><p class="answer"></p><p class="why"></p></div>
       <p class="sum"><span>escape speed</span> = <i>c</i> <span class="root"><svg viewBox="0 0 12 40" preserveAspectRatio="none"><path d="M0 25l3-2 4 16L12 .6"/></svg><span><span class="over"><span><i>r<sub>s</sub></i></span><span><i>r</i></span></span></span></span></p>
       <p class="key">At the edge of the hole, you must be as fast as light, <i>c</i>, to get out. Inside, even that is too slow.</p>

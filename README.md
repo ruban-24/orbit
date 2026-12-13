@@ -1,74 +1,55 @@
-<a href="https://orbit.ruban.sh/"><img src="docs/orbit.webp" width="100%" alt="A glowing disk of gas circles a black hole. Arcs of light bend over the top of the hole and under it."></a>
+<p align="center">
+  <a href="https://orbit.ruban.sh/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/film-dark.webp"><img src="docs/film-light.webp" width="100%" alt="A glowing disk of gas circles a black hole. Arcs of light bend over the top of the hole and under it."></picture></a>
+</p>
 
-# Orbit
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg"><img src="docs/logo-light.svg" width="220" alt="Orbit"></picture></h1>
 
-A 12-second film of a black hole, made in Blender with an AI agent.
+<p align="center">12 seconds of a black hole, rendered in Blender by an AI agent.</p>
 
-[Watch it with sound](https://orbit.ruban.sh/), or [enter the lab](https://orbit.ruban.sh/lab/) to bend light and fall in.
+<p align="center"><a href="https://orbit.ruban.sh/"><b>Watch it with sound</b></a> &nbsp;&nbsp;&nbsp; <a href="https://orbit.ruban.sh/lab/"><b>Fall into it</b></a></p>
+
+<br>
 
 ## Why I made it
 
-I wanted to find out how good AI agents are at controlling 3D software such as Blender. So I picked a hard test: my favorite shot from Interstellar, the black hole.
+I wanted to see how good AI agents have become at controlling 3D software. So I gave one my favorite shot from *Interstellar*.
 
-The agent was Astra. I described what I wanted, looked at the previews and asked for changes. Astra read the research, wrote the renderer (the program that draws the picture), built the scene in Blender and wrote the code for the music. The finished film came out about 18 hours after my first message.
+The agent was Astra, a frontier model from OpenAI. I described the shot, looked at the previews and sent them back when the light looked wrong. Astra read the research, wrote the renderer, built the scene in Blender and wrote the code for the music. The film was finished about 18 hours after my first message.
 
-## How it works
+## One disk, two arcs
 
-Blender draws light in straight lines. Near a black hole, light bends. So Astra wrote a new renderer in C++ that runs inside Blender.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/disk-dark.webp"><img src="docs/disk-light.webp" width="100%" alt="Left: a flat disk around a black hole without gravity. Right: the same disk with gravity. Its far side now appears above the hole and under it."></picture>
+</p>
 
-We started with [the paper](https://arxiv.org/abs/1502.03808) that the Interstellar team wrote with the physicist Kip Thorne. It explains how they drew their black hole. My film uses the same equations for the space around a spinning black hole, but the code is new and much smaller.
+Both pictures show the same flat disk of gas. On the left, light travels in straight lines, as it does in Blender. On the right, gravity bends the light, and the far side of the disk appears over the hole and under it.
 
-The renderer follows light backward, from the camera into the scene. It moves in small steps. At each step, it calculates how much gravity bends the path. If the path goes through gas, it adds the light of the gas. In the end, the path escapes to the stars or falls into the hole.
+To bend the light, Astra wrote a new renderer in C++ that runs inside Blender. It uses the physics from [the paper](https://arxiv.org/abs/1502.03808) that the *Interstellar* team wrote with Kip Thorne. It starts at the camera and follows each path of light backward, until the path reaches the stars or falls into the hole.
 
-The gas is one flat disk. Light from the far side of the disk bends over the hole and under it. That is why you see two arcs.
+The [paths of light](https://arxiv.org/abs/1910.12881) and the [speed of the gas](https://arxiv.org/abs/2209.03579) come from published equations. The colors and the swirls in the gas are my choice. The brightness starts from [a 1974 paper](https://doi.org/10.1086/152990), and I changed it until it looked right.
 
-### What is real, and what I chose
+I also changed the physics on purpose. A siren sounds higher when it comes toward you and lower when it moves away. Light has the same Doppler effect, so the side of the disk that comes toward you should look much brighter than the other side. I kept about 5% of that, so that you can see both sides clearly. The *Interstellar* team left it out.
 
-The film follows the equations for these parts:
+## 14 hours for 12 seconds
 
-- The path of the light
-- The speed of the gas
-- The light that gravity makes dimmer and redder
-- The time that light needs to reach the camera
+One frame in 4K needs about 119 million paths of light. The film has 360 frames, so the Mac on my desk traced 42.7 billion paths. That took 14 hours and 39 minutes.
 
-I chose these parts for the picture:
-
-- One side of the disk moves toward you. In reality, that side looks much brighter, and the other side looks very dark. I kept only about 5% of this effect, so you can see both sides. The Interstellar team left it out of their film.
-- The gas has the color of a warm flame. Real gas near a black hole is usually far hotter.
-- The swirls in the gas are patterns. They are not a simulation of how gas flows.
-
-## Why 12 seconds took more than 14 hours
-
-| Light paths | 42.7 billion |
-| --- | --- |
-| Frames in 4K | 360 |
-| Average time for one frame | 2 minutes 26 seconds |
-| Time to render | 14 hours 39 minutes |
-
-Each frame has 8.3 million pixels, and one light path for each pixel is not enough. Near the thin ring, two paths in the same pixel can end in very different places. There, the renderer follows up to 387 paths for one pixel. It all ran on the Mac on my desk, which also had other renders to do at the time.
-
-The Interstellar team had a much bigger job. Their paper says that one IMAX image has 23 million pixels. One image usually took from 30 minutes to several hours on 10 processor cores, and the film needed many thousands of images. They used several hundred servers at a time. I needed 360 images, on a computer that is more than 10 years newer.
+The *Interstellar* team spent hundreds of hours on their black hole, but they had minutes of footage to make, for IMAX screens. I had 12 seconds.
 
 ## The lab
 
-The lab has four small experiments. They run live in your browser, with a simpler black hole that does not spin.
+These four experiments run live in your browser, with a simpler black hole that does not spin.
 
-<table>
-<tr>
-<td width="50%"><a href="https://orbit.ruban.sh/lab/#light"><img src="docs/lab-light.jpg" alt="A beam of light circles the black hole"></a><br><b>Bend light.</b> Can light go around a black hole?</td>
-<td width="50%"><a href="https://orbit.ruban.sh/lab/#gravity"><img src="docs/lab-gravity.jpg" alt="With less gravity, the two arcs close"></a><br><b>No gravity.</b> Turn gravity down, and the arcs close.</td>
-</tr>
-<tr>
-<td width="50%"><a href="https://orbit.ruban.sh/lab/#time"><img src="docs/lab-time.jpg" alt="A red clock near the black hole runs slowly"></a><br><b>Slow time.</b> Move a clock close to the hole.</td>
-<td width="50%"><a href="https://orbit.ruban.sh/lab/#fall"><img src="docs/lab-fall.jpg" alt="The view on the way into the black hole"></a><br><b>Fall in.</b> Pass the point of no return.</td>
-</tr>
-</table>
+<p align="center">
+  <a href="https://orbit.ruban.sh/lab/#light"><img src="docs/lab-light.webp" width="49%" alt="Can light go around a black hole?"></a>
+  <a href="https://orbit.ruban.sh/lab/#gravity"><img src="docs/lab-gravity.webp" width="49%" alt="What if you switch off gravity?"></a>
+  <a href="https://orbit.ruban.sh/lab/#time"><img src="docs/lab-time.webp" width="49%" alt="Can gravity slow down time?"></a>
+  <a href="https://orbit.ruban.sh/lab/#fall"><img src="docs/lab-fall.webp" width="49%" alt="What if you fall in?"></a>
+</p>
 
-## Use the code
+## Render a frame
 
-`site` contains the website. It is plain HTML, CSS and JavaScript. `renderer` contains the code that drew the film and made the music.
-
-To draw a frame of the film, you need a Mac with an Apple chip, [Blender 5.3](https://www.blender.org/download/) and the Apple command line tools. Run this command in the `orbit` folder:
+You need a Mac with an Apple chip, [Blender 5.3](https://www.blender.org/download/) and the Apple command line tools.
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup \
@@ -77,17 +58,12 @@ To draw a frame of the film, you need a Mac with an Apple chip, [Blender 5.3](ht
   -o "$PWD/frame_" -f 1
 ```
 
-This draws frame 1 in a small size. It took 11 seconds on my Mac. For another frame, change the last number to any number from 1 to 360. For full 4K, change 25 to 100.
+This draws frame 1 at a quarter of the 4K size. It took 11 seconds on my Mac. The film has frames 1 to 360. Change 25 to 100 for 4K.
 
-## Research
-
-- James, von Tunzelmann, Franklin and Thorne, [Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar](https://arxiv.org/abs/1502.03808)
-- Page and Thorne, [Disk-accretion onto a black hole](https://doi.org/10.1086/152990), for the brightness of the disk
-- Gralla and Lupsasca, [Null geodesics of the Kerr exterior](https://arxiv.org/abs/1910.12881), for the paths of light
-- Mummery and Balbus, [Inspirals from the innermost stable circular orbit of Kerr black holes](https://arxiv.org/abs/2209.03579), for the gas that falls in
+The code for the film and the music is in [`renderer`](renderer). The website is in [`site`](site).
 
 ## License
 
-The code uses the [MIT license](LICENSE), so you can use it in your own work. The license does not cover the film, the pictures or the music. Please ask me before you use those. The Newsreader font has [its own license](site/media/fonts/OFL.txt).
+The code has the [MIT license](LICENSE). The film, the pictures and the music are not part of it, so please ask me before you use them. The Newsreader font has [its own license](site/media/fonts/OFL.txt).
 
-Orbit is a fan project. It has no connection to Interstellar or the people who made it.
+Orbit is a fan project. It has no connection to *Interstellar* or the people who made it.

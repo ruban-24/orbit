@@ -126,22 +126,22 @@ const Lab = (() => {
     const turn = ray.turns === null ? null : ray.turns / rad;
     if (turn === null) tell('light', 'It falls in.', 'This light came too close, so it can never leave. That is why the middle is black.');
     else if (turn > 300) tell('light', 'Yes. It goes all the way around.', 'At just this distance, gravity is strong enough to turn light in a full circle. The thin bright ring is light like this.');
-    else if (turn > 225) tell('light', 'It goes most of the way around.', 'You are very close now. Move the light a little more toward the hole.');
+    else if (turn > 225) tell('light', 'It goes most of the way around.', 'A little closer to the hole, and it goes all the way.');
     else if (turn > 130) tell('light', 'It turns back.', `Gravity turned this light by ${Math.round(turn)}°. It leaves on the side that it came from.`);
     else if (turn > 45) tell('light', 'It bends a lot.', `Gravity turned this light by ${Math.round(turn)}°. Closer to the hole, gravity is stronger.`);
-    else tell('light', 'It bends a little.', `Gravity turned this light by ${Math.round(turn)}°. Move it closer to the hole.`);
+    else tell('light', 'It bends a little.', `Gravity turned this light by ${Math.round(turn)}°.`);
     get('aim').setAttribute('aria-valuetext', get('light').querySelector('.answer').textContent);
   }
   function tellGravity(mass) {
     if (mass < .015) tell('gravity', 'One flat disk.', 'There is no hole now, and light travels straight. You see the disk as it really is.');
-    else if (mass < .4) tell('gravity', 'The arcs close.', 'The hole is smaller, and light bends less. Go all the way to zero.');
+    else if (mass < .4) tell('gravity', 'The arcs close.', 'The hole is smaller, and light bends less.');
     else if (mass < .97) tell('gravity', 'The arcs shrink.', 'Both arcs are the far side of the same disk. Gravity bends its light over and under the hole.');
     else tell('gravity', 'One disk, seen three times.', 'You see it in front, above and below the hole, because gravity bends its light.');
     get('mass').setAttribute('aria-valuetext', `${Math.round(mass * 100)} percent`);
   }
   function tellTime(r) {
     const h = span(1 / rate(r));
-    tell('time', `One hour here is <b>${h}</b> far away.`, r > 2.2 ? 'Time is already a little slower here. Go lower.'
+    tell('time', `One hour here is <b>${h}</b> far away.`, r > 2.2 ? 'Time is already a little slower here.'
       : r > 1.04 ? 'Nobody near this clock feels a change. Only a comparison shows it.'
       : 'Time almost stops here. The clock looks red and dim, because its light loses energy.');
     get('depth').setAttribute('aria-valuetext', `One hour here is ${h} far away`);

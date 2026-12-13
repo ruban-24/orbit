@@ -141,12 +141,12 @@
     if (state === 'end') return tell('fall', 'You reach the center.', 'Nobody knows what happens here. The equations end at this point.');
     if (r < 2 && late) return tell('fall', 'The engines cannot help now.', 'Inside the hole, every path leads to the center, even the path of light.');
     if (r < 2) return tell('fall', 'You passed the point of no return.', 'It is called the event horizon. Nothing looks different here, but nothing can bring you back.');
-    if (stop) return r > 5 ? tell('fall', 'You hover.', 'From here you can still leave. Let go, and stop again closer to the hole.')
+    if (stop) return r > 5 ? tell('fall', 'You hover.', 'Your engines hold you here, and you can still leave. Let go, and stop again closer to the hole.')
       : r > 2.45 ? tell('fall', 'The dark grows.', 'More and more light falls into the hole before it can reach you. Let go, and stop even closer.')
       : tell('fall', 'The sky closes behind you.', 'Almost every path of light now ends in the hole. All the stars squeeze into one circle.');
-    if (r > 14) return tell('fall', 'You are falling.', 'You feel no weight at all. Hold the button to stop.');
-    if (r > 5) return tell('fall', 'You fall faster.', 'The hole bends the light of the disk all around you. Hold the button to stop.');
-    tell('fall', 'The point of no return is close.', 'Hold the button now, and watch the sky.');
+    if (r > 14) return tell('fall', 'You are falling.', 'You feel no weight at all.');
+    if (r > 5) return tell('fall', 'You fall faster.', 'The hole bends the light of the disk all around you.');
+    tell('fall', 'The point of no return is close.', 'Stop now, and watch the sky.');
   }
   function label() {
     const text = view.gl ? {wait: 'Let go', fall: 'Hold to stop', end: 'Fall again'}[state] : 'Loading…';
