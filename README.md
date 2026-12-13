@@ -2,9 +2,9 @@
   <a href="https://orbit.ruban.sh/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/film-dark.webp"><img src="docs/film-light.webp" width="100%" alt="A glowing disk of gas circles a black hole. Arcs of light bend over the top of the hole and under it."></picture></a>
 </p>
 
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg"><img src="docs/logo-light.svg" width="220" alt="Orbit"></picture></h1>
+<h1 align="center"><img src="docs/logo.svg" width="220" alt="Orbit"></h1>
 
-<p align="center">12 seconds of a black hole, rendered in Blender by an AI agent.</p>
+<p align="center">A black hole rendered in Blender by Astra.</p>
 
 <p align="center"><a href="https://orbit.ruban.sh/"><b>Watch it with sound</b></a> &nbsp;&nbsp;&nbsp; <a href="https://orbit.ruban.sh/lab/"><b>Fall into it</b></a></p>
 
