@@ -239,6 +239,7 @@ const Lab = (() => {
     handle.style.transform = `translate(${at[0]}px, ${at[1]}px)`;
     return !still.matches || held !== false;
   });
-  addEventListener('DOMContentLoaded', () => { const name = location.hash.slice(1); open(tabs.some(t => t.id === 'tab-' + name) ? name : 'light'); });
+  const fromLink = () => { const name = location.hash.slice(1); open(tabs.some(t => t.id === 'tab-' + name) ? name : 'light'); };
+  addEventListener('DOMContentLoaded', fromLink); addEventListener('hashchange', fromLink);
   return {tell, lab, words, opened};
 })();
