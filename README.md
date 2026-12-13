@@ -60,10 +60,10 @@ You need a Mac with an Apple chip, [Blender 5.3](https://www.blender.org/downloa
 
 This draws frame 1 at a quarter of the 4K size. It took 11 seconds on my Mac. The film has frames 1 to 360. Change 25 to 100 for 4K.
 
-The code for the film and the music is in [`renderer`](renderer). The website is in [`site`](site).
+The code for the film and the music is in [`renderer`](renderer).
 
 ## License
 
-The code has the [MIT license](LICENSE). The film, the pictures and the music are not part of it, so please ask me before you use them. The Newsreader font has [its own license](site/media/fonts/OFL.txt).
+The code has the [MIT license](LICENSE). The film, the pictures and the music are not part of it, so please ask me before you use them.
 
 Orbit is a fan project. It has no connection to *Interstellar* or the people who made it.
