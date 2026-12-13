@@ -33,16 +33,15 @@ The film follows the equations for these parts:
 
 I chose these parts for the picture:
 
-- One side of the disk moves toward you, so it must look much brighter. I kept only about 5% of this effect, because it hides the other side. The Interstellar team left it out of their film too.
+- One side of the disk moves toward you. In reality, that side looks much brighter, and the other side looks very dark. I kept only about 5% of this effect, so you can see both sides. The Interstellar team left it out of their film.
 - The gas has the color of a warm flame. Real gas near a black hole is usually far hotter.
 - The swirls in the gas are patterns. They are not a simulation of how gas flows.
 
 ## Why 12 seconds took more than 14 hours
 
-| | |
+| Light paths | 42.7 billion |
 | --- | --- |
 | Frames in 4K | 360 |
-| Light paths | 42.7 billion |
 | Average time for one frame | 2 minutes 26 seconds |
 | Time to render | 14 hours 39 minutes |
 
@@ -54,10 +53,16 @@ The Interstellar team had a much bigger job. Their paper says that one IMAX imag
 
 The lab has four small experiments. They run live in your browser, with a simpler black hole that does not spin.
 
-| | |
-| --- | --- |
-| [![A beam of light circles the black hole](docs/lab-light.jpg)](https://orbit.ruban.sh/lab/#light) **Bend light.** Can light go around a black hole? | [![With less gravity, the two arcs close](docs/lab-gravity.jpg)](https://orbit.ruban.sh/lab/#gravity) **No gravity.** Turn gravity down, and the arcs close. |
-| [![A red clock near the black hole runs slowly](docs/lab-time.jpg)](https://orbit.ruban.sh/lab/#time) **Slow time.** Move a clock close to the hole. | [![The view on the way into the black hole](docs/lab-fall.jpg)](https://orbit.ruban.sh/lab/#fall) **Fall in.** Pass the point of no return. |
+<table>
+<tr>
+<td width="50%"><a href="https://orbit.ruban.sh/lab/#light"><img src="docs/lab-light.jpg" alt="A beam of light circles the black hole"></a><br><b>Bend light.</b> Can light go around a black hole?</td>
+<td width="50%"><a href="https://orbit.ruban.sh/lab/#gravity"><img src="docs/lab-gravity.jpg" alt="With less gravity, the two arcs close"></a><br><b>No gravity.</b> Turn gravity down, and the arcs close.</td>
+</tr>
+<tr>
+<td width="50%"><a href="https://orbit.ruban.sh/lab/#time"><img src="docs/lab-time.jpg" alt="A red clock near the black hole runs slowly"></a><br><b>Slow time.</b> Move a clock close to the hole.</td>
+<td width="50%"><a href="https://orbit.ruban.sh/lab/#fall"><img src="docs/lab-fall.jpg" alt="The view on the way into the black hole"></a><br><b>Fall in.</b> Pass the point of no return.</td>
+</tr>
+</table>
 
 ## Use the code
 
